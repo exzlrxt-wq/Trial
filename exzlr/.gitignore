@@ -1,0 +1,17 @@
+# Ignore environment files
+.env.local
+.env
+
+# Node modules
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+
+# macOS system files
+.DS_Store
