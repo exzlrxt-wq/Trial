@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { TiltCard } from "@/components/tilt-card";
+import { TextGlow } from "@/components/text-glow";
 
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -38,9 +40,32 @@ export default function ContactPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="text-3xl sm:text-4xl font-semibold"
+        className="font-['ABeeZee'] text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight"
       >
-        Get in Touch
+        <TextGlow glowColor="rgba(59, 130, 246, 0.9)" glowIntensity={1.2}>
+          <motion.span 
+            className="bg-clip-text text-transparent transition-all duration-300 hover:scale-105 inline-block"
+            whileHover={{ scale: 1.05 }}
+            animate={{
+              backgroundImage: [
+                "linear-gradient(45deg, #ffffff, #facc15, #16a34a, #f97316, #ffffff)",
+                "linear-gradient(45deg, #facc15, #16a34a, #ffffff, #16a34a, #facc15)",
+                "linear-gradient(45deg, #16a34a, #ffffff, #f97316, #ffffff, #16a34a)",
+                "linear-gradient(45deg, #ffffff, #facc15, #16a34a, #f97316, #ffffff)"
+              ]
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            style={{
+              backgroundSize: "300% 100%"
+            }}
+          >
+            Get in Touch
+          </motion.span>
+        </TextGlow>
       </motion.h1>
 
       <motion.p
@@ -52,14 +77,21 @@ export default function ContactPage() {
         We’d love to hear from you. For inquiries about SaaS solutions, partnerships, or early access to our upcoming services, reach out below.
       </motion.p>
 
-      <motion.form
+      <motion.div
         initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.4, delay: 0.1 }}
-        className="mt-10 grid gap-4 max-w-xl card-3d p-6"
-        onSubmit={onSubmit}
+        className="mt-10 max-w-xl"
       >
+        <TiltCard 
+          className="grad-border rounded-xl border border-white/10 bg-neutral-900/50 backdrop-blur p-6 relative overflow-hidden shadow-2xl" 
+          intensity={10}
+        >
+          <form
+            className="grid gap-4"
+            onSubmit={onSubmit}
+          >
         <div>
           <label htmlFor="name" className="block text-sm text-neutral-300">
             Name
@@ -99,21 +131,23 @@ export default function ContactPage() {
           />
         </div>
         {status === "success" && (
-          <p className="text-sm text-emerald-400">Thanks! Your message has been sent.</p>
+          <p className="text-sm text-purple-400">Thanks! Your message has been sent.</p>
         )}
         {status === "error" && (
           <p className="text-sm text-rose-400">{error}</p>
         )}
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={status === "loading"}
-            className="button-hover inline-flex items-center gap-2 rounded-lg bg-luxury-500/10 text-luxury-300 border border-luxury-500/20 px-5 py-2.5 text-sm hover:bg-luxury-500/20 disabled:opacity-60"
-          >
-            {status === "loading" ? "Sending…" : "Send Message"}
-          </button>
-        </div>
-      </motion.form>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="button-hover inline-flex items-center gap-2 rounded-lg bg-luxury-500/10 text-luxury-300 border border-luxury-500/20 px-5 py-2.5 text-sm hover:bg-luxury-500/20 disabled:opacity-60"
+              >
+                {status === "loading" ? "Sending…" : "Send Message"}
+              </button>
+            </div>
+          </form>
+        </TiltCard>
+      </motion.div>
     </section>
   );
 }

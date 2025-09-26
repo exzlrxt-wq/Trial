@@ -2,18 +2,15 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
-import { useTheme } from "@/components/theme-provider";
 
 export function InteractiveOrb() {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const smoothX = useSpring(x, { stiffness: 140, damping: 20, mass: 0.7 });
   const smoothY = useSpring(y, { stiffness: 140, damping: 20, mass: 0.7 });
 
-  const rotate = useTransform([smoothX, smoothY], ([mx, my]) => (mx + my) * 0.06);
-  const glow = useTransform([smoothX, smoothY], ([mx, my]) => `0 0 40px rgba(99,102,241,${0.28 + Math.min(0.22, (Math.abs(mx) + Math.abs(my)) / 900)})`);
+  const rotate = useTransform([smoothX, smoothY], (values: number[]) => (values[0] + values[1]) * 0.06);
+  const glow = useTransform([smoothX, smoothY], (values: number[]) => `0 0 40px rgba(99,102,241,${0.28 + Math.min(0.22, (Math.abs(values[0]) + Math.abs(values[1])) / 900)})`);
 
   useEffect(() => {
     function handleMouseMove(e: MouseEvent) {
@@ -42,9 +39,7 @@ export function InteractiveOrb() {
           className="h-full w-full rounded-full"
           style={{
             boxShadow: glow,
-            background: isDark
-              ? "radial-gradient(35% 35% at 30% 30%, rgba(236,72,153,0.72), rgba(236,72,153,0) 70%), radial-gradient(45% 45% at 70% 70%, rgba(59,130,246,0.56), rgba(59,130,246,0) 70%), radial-gradient(circle at 50% 50%, rgba(99,102,241,0.62), rgba(24,24,27,0.60))"
-              : "radial-gradient(35% 35% at 30% 30%, rgba(245,158,11,0.55), rgba(245,158,11,0) 70%), radial-gradient(45% 45% at 70% 70%, rgba(6,182,212,0.42), rgba(6,182,212,0) 70%), radial-gradient(circle at 50% 50%, rgba(34,211,238,0.40), rgba(38,38,38,0.70))",
+            background: "radial-gradient(35% 35% at 30% 30%, rgba(236,72,153,0.72), rgba(236,72,153,0) 70%), radial-gradient(45% 45% at 70% 70%, rgba(59,130,246,0.56), rgba(59,130,246,0) 70%), radial-gradient(circle at 50% 50%, rgba(99,102,241,0.62), rgba(24,24,27,0.60))",
             filter: "saturate(120%) blur(0.2px)",
           }}
         />

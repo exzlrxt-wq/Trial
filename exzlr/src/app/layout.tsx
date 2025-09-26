@@ -3,7 +3,6 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageTransition } from "@/components/page-transition";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { BackgroundFX } from "@/components/background-fx";
 import { FollowOrb } from "@/components/follow-orb";
@@ -26,15 +25,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${bodyFont.variable} ${displayFont.variable} min-h-screen flex flex-col`}> 
-        <ThemeProvider>
-          <BackgroundFX />
-          <FollowOrb />
-          <Navbar />
-          <PageTransition>
-            <main className="flex-1">{children}</main>
-          </PageTransition>
-          <Footer />
-        </ThemeProvider>
+        <BackgroundFX />
+        <FollowOrb />
+        <Navbar />
+        <PageTransition>
+          <main className="flex-1 w-full max-w-none">{children}</main>
+        </PageTransition>
+        <Footer />
       </body>
     </html>
   );
