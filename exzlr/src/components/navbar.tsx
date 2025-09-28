@@ -838,6 +838,7 @@ export function Navbar() {
                       >
                         <Link
                           href={item.href}
+                          onClick={() => setFaqOpen(false)}
                           className={cn(
                             "relative flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-all duration-200 group",
                             pathname === item.href 
@@ -908,14 +909,12 @@ export function Navbar() {
             <motion.div
               whileHover={{ 
                 scale: 1.05,
-                y: -2,
-                boxShadow: "0 10px 20px rgba(139, 92, 246, 0.3), 0 0 15px rgba(139, 92, 246, 0.2)"
+                y: -2
               }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="relative"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-brand.violet/20 to-brand.pink/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <Link
                 href="/auth"
                 className="relative cta-glow button-hover inline-flex items-center gap-2 rounded-xl border border-brand.violet/30 bg-gradient-to-r from-brand.violet/20 via-brand.pink/20 to-brand.violet/20 backdrop-blur-sm px-4 py-2 text-sm font-medium text-white hover:border-brand.violet/50 hover:from-brand.violet/30 hover:via-brand.pink/30 hover:to-brand.violet/30 transition-all duration-300 shadow-lg hover:shadow-2xl"
@@ -927,14 +926,12 @@ export function Navbar() {
             <motion.div
               whileHover={{ 
                 scale: 1.05,
-                y: -2,
-                boxShadow: "0 10px 20px rgba(236, 72, 153, 0.3), 0 0 15px rgba(236, 72, 153, 0.2)"
+                y: -2
               }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="relative"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-brand.pink/20 to-brand.violet/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <Link
                 href="/auth"
                 className="relative cta-glow button-hover inline-flex items-center gap-2 rounded-xl border border-brand.pink/30 bg-gradient-to-r from-brand.pink/20 via-brand.violet/20 to-brand.pink/20 backdrop-blur-sm px-4 py-2 text-sm font-medium text-white hover:border-brand.pink/50 hover:from-brand.pink/30 hover:via-brand.violet/30 hover:to-brand.pink/30 transition-all duration-300 shadow-lg hover:shadow-2xl"

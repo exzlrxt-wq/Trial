@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { TiltCard } from "@/components/tilt-card";
 import { TextGlow } from "@/components/text-glow";
+import { useEffect } from "react";
 
 const faqSections = [
   {
@@ -136,7 +137,49 @@ const faqSections = [
   }
 ];
 
+// Function to generate proper section IDs that match navbar links
+function getSectionId(title: string): string {
+  const idMap: { [key: string]: string } = {
+    'General': 'general',
+    'Products & Features': 'products-features',
+    'Pricing & Billing': 'pricing-billing',
+    'Technical & Security': 'technical-security',
+    'Support & Training': 'support-training'
+  };
+  
+  return idMap[title] || title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '');
+}
+
 export default function FAQPage() {
+  // Handle hash navigation for smooth scrolling to sections
+  useEffect(() => {
+    const handleHashNavigation = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        // Small delay to ensure page is fully loaded
+        setTimeout(() => {
+          const element = document.querySelector(hash);
+          if (element) {
+            element.scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }, 100);
+      }
+    };
+
+    // Handle initial hash
+    handleHashNavigation();
+
+    // Handle hash changes
+    window.addEventListener('hashchange', handleHashNavigation);
+    
+    return () => {
+      window.removeEventListener('hashchange', handleHashNavigation);
+    };
+  }, []);
+
   return (
     <section className="container-lux py-16">
       <motion.h1
@@ -189,7 +232,7 @@ export default function FAQPage() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0.1 * sectionIndex }}
           >
-            <h2 id={section.title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '')} className="text-2xl font-semibold text-white mb-6 border-b border-white/10 pb-2">
+            <h2 id={getSectionId(section.title)} className="text-2xl font-semibold text-white mb-6 border-b border-white/10 pb-2">
               {section.title}
             </h2>
             <div className="grid gap-4 max-w-4xl">

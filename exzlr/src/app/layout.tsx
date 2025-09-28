@@ -5,7 +5,6 @@ import { Footer } from "@/components/footer";
 import { PageTransition } from "@/components/page-transition";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { BackgroundFX } from "@/components/background-fx";
-import { FollowOrb } from "@/components/follow-orb";
 
 const bodyFont = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
 const displayFont = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -26,7 +25,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${bodyFont.variable} ${displayFont.variable} min-h-screen flex flex-col`}> 
         <BackgroundFX />
-        <FollowOrb />
         <Navbar />
         <PageTransition>
           <main className="flex-1 w-full max-w-none">{children}</main>

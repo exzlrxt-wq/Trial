@@ -26,26 +26,22 @@ body {
 
 .cta-glow {
   position: relative;
-  overflow: hidden;
 }
 
 .cta-glow::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(45deg, rgba(109,40,217,0.3), rgba(190,24,93,0.2), rgba(59,130,246,0.2), rgba(109,40,217,0.3));
+  background: linear-gradient(45deg, rgba(109,40,217,0.4), rgba(190,24,93,0.3), rgba(59,130,246,0.3), rgba(109,40,217,0.4));
   background-size: 200% 200%;
   animation: boundary-glow 3s ease-in-out infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   opacity: 0;
   transition: opacity 0.3s ease;
+  z-index: -1;
 }
 
 .cta-glow:hover::before {

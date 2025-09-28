@@ -270,9 +270,8 @@ export default function AuthPage() {
                         boxShadow: "0 15px 30px rgba(139, 92, 246, 0.4), 0 0 20px rgba(139, 92, 246, 0.3)"
                       }}
                       whileTap={{ scale: 0.98 }}
-                      className="relative"
+                      className="relative p-2"
                     >
-                      <div className="absolute inset-0 bg-gradient-to-r from-brand.violet/20 to-brand.pink/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <button
                         type="submit"
                         className="relative cta-glow button-hover w-full inline-flex items-center justify-center gap-2 rounded-xl border border-brand.violet/30 bg-gradient-to-r from-brand.violet/20 via-brand.pink/20 to-brand.violet/20 backdrop-blur-sm px-6 py-4 text-sm font-medium text-white hover:border-brand.violet/50 hover:from-brand.violet/30 hover:via-brand.pink/30 hover:to-brand.violet/30 transition-all duration-300 shadow-lg hover:shadow-2xl"
@@ -315,7 +314,6 @@ export default function AuthPage() {
                       whileTap={{ scale: 0.98 }}
                       className="mt-4 relative"
                     >
-                      <div className="absolute inset-0 bg-gradient-to-r from-brand.pink/20 to-brand.violet/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <button
                         onClick={handleDemoLogin}
                         className="relative cta-glow button-hover w-full inline-flex items-center justify-center gap-2 rounded-xl border border-brand.pink/30 bg-gradient-to-r from-brand.pink/20 via-brand.violet/20 to-brand.pink/20 backdrop-blur-sm px-6 py-4 text-sm font-medium text-white hover:border-brand.pink/50 hover:from-brand.pink/30 hover:via-brand.violet/30 hover:to-brand.pink/30 transition-all duration-300 shadow-lg hover:shadow-2xl"

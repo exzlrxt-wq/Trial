@@ -161,7 +161,6 @@ export default function Dashboard() {
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand.pink/20 to-brand.violet/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <button className="relative cta-glow button-hover inline-flex items-center gap-2 rounded-xl border border-brand.pink/30 bg-gradient-to-r from-brand.pink/20 via-brand.violet/20 to-brand.pink/20 backdrop-blur-sm px-6 py-4 text-sm font-medium text-white hover:border-brand.pink/50 hover:from-brand.pink/30 hover:via-brand.violet/30 hover:to-brand.pink/30 transition-all duration-300 shadow-lg hover:shadow-2xl">
               <TextGlow glowColor="rgba(236, 72, 153, 0.8)" glowIntensity={1.5}>
                 <LogOut className="mr-2 h-4 w-4"/>
@@ -231,9 +230,8 @@ export default function Dashboard() {
                       boxShadow: "0 15px 30px rgba(139, 92, 246, 0.4), 0 0 20px rgba(139, 92, 246, 0.3)"
                     }}
                     whileTap={{ scale: 0.95 }}
-                    className="relative"
+                    className="relative p-2"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-brand.violet/20 to-brand.pink/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <a 
                       href={app.url} 
                       target="_blank" 
